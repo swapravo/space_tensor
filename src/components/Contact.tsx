@@ -1,36 +1,6 @@
-import { Mail, Phone, MapPin, Send } from 'lucide-react';
-import { useState } from 'react';
-import { saveContactMessage } from '../lib/supabase';
+import { Mail, Phone, MapPin, ExternalLink } from 'lucide-react';
 
 export default function Contact() {
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    organization: '',
-    projectType: '',
-    message: '',
-  });
-
-  
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-
-    const success = await saveContactMessage(formData);
-
-    if (!success) {
-      alert('Something went wrong. Please try again.');
-      return;
-    }
-
-    alert('Message sent successfully!');
-    setFormData({
-      name: '',
-      email: '',
-      organization: '',
-      projectType: '',
-      message: '',
-    });
-  };
 
   return (
     <section id="contact" className="relative py-24 px-6 md:px-12 bg-slate-900/30">
@@ -48,87 +18,23 @@ export default function Contact() {
         <div className="grid md:grid-cols-2 gap-12 mb-12">
           <div>
             <h3 className="text-2xl font-bold text-white mb-6">Send Us a Message</h3>
-            <form onSubmit={handleSubmit} className="space-y-4">
-              <div>
-                <label htmlFor="name" className="block text-sm font-medium text-gray-300 mb-2">
-                  Name
-                </label>
-                <input
-                  type="text"
-                  id="name"
-                  required
-                  value={formData.name}
-                  onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                  className="w-full px-4 py-3 bg-slate-900 border border-slate-700 rounded-lg text-white focus:outline-none focus:border-blue-500 transition-colors"
-                  placeholder="Your name"
-                />
+            <div className="bg-gradient-to-br from-slate-900 to-slate-800 border border-slate-700 rounded-xl p-8 flex flex-col items-center justify-center text-center h-full min-h-[300px]">
+              <div className="bg-blue-500/10 w-16 h-16 rounded-full flex items-center justify-center mb-6">
+                <Mail className="h-8 w-8 text-blue-400" />
               </div>
-              <div>
-                <label htmlFor="email" className="block text-sm font-medium text-gray-300 mb-2">
-                  Email
-                </label>
-                <input
-                  type="email"
-                  id="email"
-                  required
-                  value={formData.email}
-                  onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                  className="w-full px-4 py-3 bg-slate-900 border border-slate-700 rounded-lg text-white focus:outline-none focus:border-blue-500 transition-colors"
-                  placeholder="your@email.com"
-                />
-              </div>
-              <div>
-                <label htmlFor="organization" className="block text-sm font-medium text-gray-300 mb-2">
-                  Organization
-                </label>
-                <input
-                  type="text"
-                  id="organization"
-                  value={formData.organization}
-                  onChange={(e) => setFormData({ ...formData, organization: e.target.value })}
-                  className="w-full px-4 py-3 bg-slate-900 border border-slate-700 rounded-lg text-white focus:outline-none focus:border-blue-500 transition-colors"
-                  placeholder="Your organization"
-                />
-              </div>
-              <div>
-                <label htmlFor="projectType" className="block text-sm font-medium text-gray-300 mb-2">
-                  Project Type
-                </label>
-                <select
-                  id="projectType"
-                  value={formData.projectType}
-                  onChange={(e) => setFormData({ ...formData, projectType: e.target.value })}
-                  className="w-full px-4 py-3 bg-slate-900 border border-slate-700 rounded-lg text-white focus:outline-none focus:border-blue-500 transition-colors"
-                >
-                  <option value="">Select a project type</option>
-                  <option value="Sensor Fusion">Sensor Fusion</option>
-                  <option value="Simulator">Simulator</option>
-                  <option value="Hardware">Hardware</option>
-                  <option value="Other">Other</option>
-                </select>
-              </div>
-              <div>
-                <label htmlFor="message" className="block text-sm font-medium text-gray-300 mb-2">
-                  Message
-                </label>
-                <textarea
-                  id="message"
-                  required
-                  rows={5}
-                  value={formData.message}
-                  onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                  className="w-full px-4 py-3 bg-slate-900 border border-slate-700 rounded-lg text-white focus:outline-none focus:border-blue-500 transition-colors resize-none"
-                  placeholder="Describe your mission needs—we'll respond in 24 hours"
-                />
-              </div>
-              <button
-                type="submit"
-                className="w-full inline-flex items-center justify-center gap-2 px-8 py-4 bg-gradient-to-r from-cyan-500 to-blue-500 rounded-lg font-semibold text-white hover:shadow-lg hover:shadow-cyan-500/50 transform hover:scale-105 transition-all duration-300"
+              <p className="text-gray-300 mb-8 text-lg">
+                Connect with the team here
+              </p>
+              <a
+                href="https://tally.so/r/rjK6Qv"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center px-8 py-4 bg-gradient-to-r from-cyan-500 to-blue-500 rounded-lg font-semibold text-white hover:shadow-lg hover:shadow-cyan-500/50 transform hover:scale-105 transition-all duration-300"
               >
-                <Send className="w-5 h-5" />
-                Send Message
-              </button>
-            </form>
+                <span>Open Contact Form</span>
+                <ExternalLink className="w-5 h-5 ml-2" />
+              </a>
+            </div>
           </div>
 
           <div>
